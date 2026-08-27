@@ -1,0 +1,1186 @@
+{
+  "seed": 42,
+  "outer": 5,
+  "inner": 3,
+  "scoring": "neg_mean_absolute_error",
+  "bootstrap": 2000,
+  "features": [
+    "group_delay_next",
+    "group_pristine",
+    "n_defects"
+  ],
+  "n_modelled": 94,
+  "n_total": 109,
+  "excluded": "weight_reduced (M-Q): sayisal kusur tanimlayicisi yok",
+  "note": "x_delay ile n_defects birebir eslesiyor -> yalnizca n_defects kullanildi",
+  "grids": {
+    "Baseline(mean)": {},
+    "Ridge": {
+      "m__alpha": [
+        "0.1",
+        "1.0",
+        "10.0"
+      ]
+    },
+    "RandomForest": {
+      "max_depth": [
+        "None",
+        "3",
+        "5"
+      ],
+      "min_samples_leaf": [
+        "1",
+        "2"
+      ]
+    },
+    "XGBoost": {
+      "max_depth": [
+        "2",
+        "3"
+      ],
+      "learning_rate": [
+        "0.03",
+        "0.08"
+      ]
+    },
+    "LightGBM": {
+      "num_leaves": [
+        "3",
+        "7"
+      ],
+      "learning_rate": [
+        "0.03",
+        "0.08"
+      ]
+    }
+  },
+  "per_fold_best_params": [
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 5, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": null, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.08, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 5, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.08, \"max_depth\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "strain_UTS",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 5, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "E",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 1.0}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 10.0}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "random",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 1,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 2,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 3,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 4,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "Ridge",
+      "fold": 5,
+      "best": "{\"m__alpha\": 0.1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 1,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 2,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 3,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 4,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "RandomForest",
+      "fold": 5,
+      "best": "{\"max_depth\": 3, \"min_samples_leaf\": 1}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.08, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "XGBoost",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.03, \"max_depth\": 2}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 1,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 2,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 3,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 4,
+      "best": "{\"learning_rate\": 0.03, \"num_leaves\": 3}"
+    },
+    {
+      "target": "toughness",
+      "scheme": "condition",
+      "model": "LightGBM",
+      "fold": 5,
+      "best": "{\"learning_rate\": 0.08, \"num_leaves\": 3}"
+    }
+  ],
+  "versions": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.52.0"
+  }
+}

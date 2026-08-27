@@ -1,0 +1,17 @@
+# Predictability limits of machine learning for defect-driven property loss in extrusion additive manufacturing: a replicate-based ceiling analysis
+# Journal of Intelligent Manufacturing
+# Fatih Gul, Department of Electrical and Electronics Engineering / Artificial Intelligence and Internet of Things Research Laboratory, Recep Tayyip Erdogan University, 53100 Rize, Turkiye
+# Corresponding author: fatih.gul@erdogan.edu.tr
+target,feature,mean_abs_shap,std_across_folds,mean_rank,rank_std
+UTS,group_delay_next,0.7128131107536719,0.029521192338510537,1.2,0.4
+UTS,group_pristine,0.0,0.0,3.0,0.0
+UTS,n_defects,0.598214182191293,0.09457746067747853,1.8,0.4
+strain_UTS,group_delay_next,0.0007786132947221136,3.274034677883489e-05,1.4,0.4898979485566356
+strain_UTS,group_pristine,0.0,0.0,3.0,0.0
+strain_UTS,n_defects,0.0006176031022825182,0.00020167640659886593,1.6,0.4898979485566356
+E,group_delay_next,51.48500888923418,5.413484294498191,1.2,0.4
+E,group_pristine,0.0,0.0,3.0,0.0
+E,n_defects,43.635988591223665,10.07130331536365,1.8,0.4
+toughness,group_delay_next,0.015358086157685597,0.0010799738825460945,1.2,0.4
+toughness,group_pristine,0.0,0.0,3.0,0.0
+toughness,n_defects,0.013244401775199527,0.004728690680382608,1.8,0.4
