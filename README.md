@@ -2,11 +2,25 @@
 
 Supporting data and code for the manuscript
 
-> **Predictability limits of machine learning for defect-driven property loss in extrusion additive
-> manufacturing: a replicate-based ceiling analysis**
-> Fatih Gül, Recep Tayyip Erdoğan University — submitted to *Journal of Intelligent Manufacturing*
+> **How much of the mechanical scatter in material extrusion is predictable?
+> Replicate-based ceiling analysis of two open datasets**
+> Fatih Gül, Recep Tayyip Erdoğan University
 
 ## What this is
+
+Two independent open datasets with replicates are analysed with one pipeline:
+
+- **Dataset A — PETG, process parameters.** 327 tensile tests, 109 conditions x 3 replicates,
+  12 descriptors. Saedan & Tachajapong, Zenodo, https://doi.org/10.5281/zenodo.21930215 (CC BY 4.0)
+- **Dataset B — PLA, embedded internal defects.** 93 specimens, 22 conditions, ASTM D638.
+  AbouelNour et al., Mendeley Data, https://doi.org/10.17632/phchsd6g87.1 (CC BY 4.0)
+
+**Headline result.** On Dataset A the noise ceiling is 0.94, but condition-wise cross-validation
+reaches only 0.59. Random-fold validation raises tree ensembles from 0.48-0.53 to 0.89-0.90
+(inflation up to 0.40, significant over paired folds) while ridge regression gains 0.04.
+On Dataset B the ceilings are 0.14-0.52 and the models are already at them: the measurement is
+the limit, not the model.
+
 
 Replicate variance in an openly licensed dataset of 109 ASTM D638 tensile specimens is used to
 estimate a **noise ceiling**: the largest coefficient of determination any model with condition-level
