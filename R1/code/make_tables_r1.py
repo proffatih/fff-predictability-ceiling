@@ -53,7 +53,7 @@ W("tab_main.tex","\n".join(rows)+"\n")
 rows=[]
 for t in ["UTS","toughness","E","strain_UTS"]:
     for _,r in CS[(CS.dataset=="pla")&(CS.target==t)].iterrows():
-        rows.append(f"{TL[t]} & {r.cond.replace('_','-')} & {int(r.n)} & {g(r['mean'])} & {g(r['sd'])} & {r.cv_pct:.1f} \\\\")
+        rows.append(f"{TL[t]} & {r.cond.replace('pristine','defect-free').replace('_','-')} & {int(r.n)} & {g(r['mean'])} & {g(r['sd'])} & {r.cv_pct:.1f} \\\\")
 W("esm_condstats_pla.tex","\n".join(rows)+"\n")
 rows=[]
 for d,t in KEYS:

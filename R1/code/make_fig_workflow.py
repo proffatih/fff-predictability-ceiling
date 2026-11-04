@@ -57,7 +57,7 @@ panel(2,2,34,28,BLUE,"Dataset B  ·  PLA")
 nozzle(15.0,20.5); dogbone(15.0,11.5,sc=.86,defects=18)
 ax.add_patch(FancyBboxPatch((23.5,17.0),11.0,5.4,boxstyle="round,pad=.12",fc="white",ec=BLUE,lw=.9,zorder=3))
 ax.text(29.0,19.7,"defect count\nand mechanism",fontsize=7.6,ha="center",va="center",color=INK,zorder=4)
-lines(19,8.8,"embedded internal defects\n93 specimens, 13 conditions\n(12 $\\times$ 7 and 1 $\\times$ 10 replicates)",size=9.0)
+lines(19,8.8,"embedded internal defects\n93 specimens, 13 conditions\n(11 $\\times$ 7, 1 $\\times$ 6, 1 $\\times$ 10 replicates)",size=9.0)
 
 # ---------- replicates ----------
 panel(41,20,23,24,TEAL,"Replicates")

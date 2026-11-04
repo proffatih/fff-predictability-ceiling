@@ -18,7 +18,7 @@ could fall on both sides of a split. The inner hyperparameter search was also no
 leakage tests paired folds of different designs. All three were corrected.
 
 **Revised design.** Nested cross-validation with the inner split grouped like the outer one; ten repetitions of
-five folds; random, condition-wise and coarser grouping (build orientation / interruption interval); pooled
+five folds (one three-fold split for the orientation design of Dataset A); random, condition-wise and coarser grouping (build orientation / interruption interval); pooled
 out-of-fold R² and RMSE; a nested-selected learner; corrected resampled t tests (Nadeau & Bengio, 2003);
 paired cluster-bootstrap intervals for the gap between ceiling and attained R²; RMSE floor; learning curve;
 two-way ANOVA of the defect descriptors.
