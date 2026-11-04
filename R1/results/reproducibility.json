@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "repeats": 10,
+  "scoring": "neg_mean_absolute_error",
+  "bootstrap": 2000,
+  "designs": {
+    "random": "KFold outer, KFold inner",
+    "grouped": "GroupKFold(condition) outer and inner",
+    "grouped_innerRandom": "GroupKFold outer, KFold inner (v1 sensitivity)",
+    "coarse": "PETG: leave-one-orientation-out; PLA: GroupKFold over interruption level"
+  },
+  "versions": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.52.0"
+  }
+}

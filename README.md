@@ -1,3 +1,51 @@
+# Prediction ceilings and validation design for ML prediction of mechanical properties in material extrusion
+
+Supporting data and code for the manuscript
+
+> **Prediction ceilings and validation design in machine learning prediction of mechanical properties
+> in polymer material extrusion 3D printing**
+> Fatih Gül, Recep Tayyip Erdoğan University (revised version, November 2026)
+
+## Revision R1 (November 2026) — read this first
+
+The analysis for the revised manuscript is in [`R1/`](R1/). It supersedes the original analysis kept below
+and in `code/` and `data/` for the record.
+
+**Correction.** In the original analysis the ten defect-free PLA specimens of Dataset B were treated as ten
+separate conditions with one specimen each. They are nominally identical and are now one condition with ten
+replicates, so Dataset B has **13 conditions**, not 22. In the original condition-wise design these replicates
+could fall on both sides of a split. The inner hyperparameter search was also not grouped, and the original
+leakage tests paired folds of different designs. All three were corrected.
+
+**Revised design.** Nested cross-validation with the inner split grouped like the outer one; ten repetitions of
+five folds; random, condition-wise and coarser grouping (build orientation / interruption interval); pooled
+out-of-fold R² and RMSE; a nested-selected learner; corrected resampled t tests (Nadeau & Bengio, 2003);
+paired cluster-bootstrap intervals for the gap between ceiling and attained R²; RMSE floor; learning curve;
+two-way ANOVA of the defect descriptors.
+
+**Revised headline.** Dataset A (PETG): ceiling 0.942, RMSE floor 1.78 MPa; condition-wise R² 0.51–0.57; random
+folds raise tree ensembles to 0.89 (inflation 0.36–0.39, p < 0.001, corrected test), ridge +0.08 (p = 0.35).
+Dataset B (PLA): ceilings 0.19–0.55; condition-wise models reach at most 0.36 for strength and almost zero for
+toughness and strain. **The original statement that the models had reached the Dataset B ceilings does not
+hold and has been withdrawn.**
+
+**Reproduce** (Python 3.13; numpy 2.5.2, pandas 3.0.5, scikit-learn 1.9.0, xgboost 3.4.1, lightgbm 4.7.0,
+shap 0.52.0, statsmodels 0.15.0):
+
+```
+python R1/code/run_r1_analysis.py     # ~12 min on 14 cores -> R1/results/
+python R1/code/r1_side_numbers.py     # -> R1/results/side_numbers.json
+python R1/code/make_tables_r1.py      # -> R1/tables/
+python R1/code/make_figures_r1.py     # -> R1/figures/
+```
+
+`R1/results/oof_predictions.csv.gz` holds the out-of-fold prediction of every specimen, learner, design and
+repetition.
+
+---
+
+## Original submission (superseded, kept for the record)
+
 # Predictability limits of ML for defect-driven property loss in extrusion additive manufacturing
 
 Supporting data and code for the manuscript
