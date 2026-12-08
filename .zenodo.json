@@ -1,0 +1,18 @@
+{
+  "upload_type": "software",
+  "title": "Prediction ceilings and validation design for machine learning prediction of mechanical properties in material extrusion: code and derived data",
+  "creators": [
+    {
+      "name": "Gül, Fatih",
+      "affiliation": "Recep Tayyip Erdoğan University, Department of Electrical and Electronics Engineering, Artificial Intelligence and Internet of Things Research Laboratory",
+      "orcid": "0000-0001-5072-2122"
+    }
+  ],
+  "description": "<p>Analysis code, derived data and all intermediate results for the article <em>Prediction ceilings and validation design in machine learning prediction of mechanical properties in polymer material extrusion 3D printing</em> (Integrating Materials and Manufacturing Innovation).</p><p>Includes <code>replicate_bounds.py</code>, a standalone function that computes the replicate-based ceiling on the coefficient of determination, the RMSE floor and their cluster-bootstrap intervals from any table of replicate measurements; nested, grouped and repeated cross-validation of four learners on two open datasets (PETG process parameters; PLA with embedded internal defects); corrected resampled tests; out-of-fold predictions of every repetition; and the scripts that generate every table and figure of the article.</p><p>Source datasets: Saedan and Tachajapong, Zenodo, doi:10.5281/zenodo.21930215 (CC BY 4.0); AbouelNour et al., Mendeley Data, doi:10.17632/phchsd6g87.1 (CC BY 4.0). Code under the MIT license; derived data under CC BY 4.0.</p>",
+  "license": "MIT",
+  "keywords": ["material extrusion", "machine learning", "noise ceiling", "grouped cross-validation", "data leakage", "replicate variability"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.21930215", "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "doi"},
+    {"identifier": "10.17632/phchsd6g87.1", "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "doi"}
+  ]
+}
