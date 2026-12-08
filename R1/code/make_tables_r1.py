@@ -35,16 +35,17 @@ for d,t in KEYS:
                 f"{c.var_between/c.var_within:.2f} & {g(c.sd_within)} & {c.mean_replicate_CV_pct:.1f} & {f(c.ceiling)} {ci(c.ci_low,c.ci_high)} \\\\")
 W("tab_ceiling.tex","\n".join(rows)+"\n")
 
-# ---- ana metin: havuzlanmis OOF performans ----
+# ---- ana metin: havuzlanmis OOF performans (R2: sutun ust basliklari + +/- hizalama, Hakem 2) ----
+# sutunlar: Model | R2 kosul-bazli | R2 rastgele | R2 kaba | RMSE (kosul-bazli) | tavan farki ; her R2 = deger & +/-sd
+def pm(x,sd): return f"{f(x)} & " + ("" if pd.isna(sd) else f"$\\pm$\\,{sd:.3f}")
 rows=[]
 for d,t in KEYS:
     c=C[(C.dataset==d)&(C.target==t)].iloc[0]
-    rows.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\emph{{{DS[d]}, {TL[t]}: ceiling {f(c.ceiling)}, RMSE floor {g(c.sd_within)} {UNIT[t]}}}}} \\\\")
+    rows.append(f"\\multicolumn{{9}}{{@{{}}l}}{{\\emph{{{DS[d]}, {TL[t]}: ceiling {f(c.ceiling)}, RMSE floor {g(c.sd_within)} {UNIT[t]}}}}} \\\\")
     for m in ["Baseline","Ridge","RandomForest","XGBoost","LightGBM","Selected"]:
         q=lambda des: S[(S.dataset==d)&(S.target==t)&(S.design==des)&(S.model==m)].iloc[0]
         a,b,k=q("grouped"),q("random"),q("coarse")
-        cs=f"{f(k.R2)}" if pd.isna(k.R2_sd) else f"{f(k.R2)} $\\pm$ {k.R2_sd:.3f}"
-        rows.append(f"\\quad {MN[m]} & {f(a.R2)} $\\pm$ {a.R2_sd:.3f} & {g(a.RMSE)} & {f(b.R2)} $\\pm$ {b.R2_sd:.3f} & {cs} & "
+        rows.append(f"\\quad {MN[m]} & {pm(a.R2,a.R2_sd)} & {pm(b.R2,b.R2_sd)} & {pm(k.R2,k.R2_sd)} & {g(a.RMSE)} & "
                     f"{f(c.ceiling-a.R2) if m!='Baseline' else '--'} \\\\")
     if (d,t)!=KEYS[-1]: rows.append("\\addlinespace")
 W("tab_main.tex","\n".join(rows)+"\n")

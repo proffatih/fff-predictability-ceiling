@@ -4,7 +4,49 @@ Supporting data and code for the manuscript
 
 > **Prediction ceilings and validation design in machine learning prediction of mechanical properties
 > in polymer material extrusion 3D printing**
-> Fatih Gül, Recep Tayyip Erdoğan University (revised version, November 2026)
+> Fatih Gül, Recep Tayyip Erdoğan University
+
+## Apply the ceiling and floor to your own data
+
+[`replicate_bounds.py`](replicate_bounds.py) is a standalone function (numpy and pandas only) that computes,
+from a table with one row per specimen, the replicate-based **ceiling on R²** and **floor on RMSE** with
+cluster-bootstrap intervals, exactly as in the article:
+
+- ceiling = 1 − σ²_within / σ²_total, where σ²_total is the variance over all specimens and σ²_within the mean of
+  the per-condition replicate variances;
+- RMSE floor = σ_within, in the units of the response;
+- intervals: percentile cluster bootstrap that resamples whole conditions with replacement (2000 resamples).
+
+Both bounds apply only to models whose inputs are identical for all replicates of a condition. A model that also
+receives specimen-level information (in-process signals, measured dimensions of the individual part) is not
+bounded by them.
+
+From the command line, with Dataset A of the article:
+
+```
+python replicate_bounds.py data/petg_process_parameter_dataset.csv --response UTS --group Exp
+```
+```
+specimens 327, conditions 109, mean replicate CV 4.1 %
+R^2 ceiling 0.942  95% CI [0.901, 0.970]
+RMSE floor  1.779  95% CI [1.293, 2.246]  (units of the response)
+```
+
+From Python:
+
+```python
+import pandas as pd
+from replicate_bounds import replicate_bounds
+
+df = pd.read_csv("my_tests.csv")              # one row per specimen
+r = replicate_bounds(df["strength"], df["condition"])
+print(r["ceiling"], r["ceiling_ci"], r["rmse_floor"], r["rmse_floor_ci"])
+```
+
+At least two conditions with two or more replicates are required; conditions with a single specimen count toward
+the total variance but not toward the within-condition variance. The intervals depend slightly on the random
+seed (the point values do not). `python R1/code/verify_replicate_bounds.py` reproduces the published ceilings,
+floors and intervals exactly.
 
 ## Revision R1 (November 2026) — read this first
 
